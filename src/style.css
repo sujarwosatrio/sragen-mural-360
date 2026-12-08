@@ -1,0 +1,13 @@
+
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101820;font-family:Arial,Helvetica,sans-serif}#app{width:100%;height:100%;position:relative}canvas{display:block}
+#hud{position:absolute;z-index:2;top:0;left:0;right:0;padding:18px 22px;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;color:white;pointer-events:none;background:linear-gradient(180deg,rgba(5,14,22,.78),transparent)}
+.brand{font-size:18px;font-weight:800;letter-spacing:2px}.brand b{color:#f4c84b}.brand small{display:block;font-size:9px;letter-spacing:2px;margin-top:5px;color:#c6d1d9}
+#panel-info{font-size:12px;letter-spacing:1.3px;font-weight:700;background:rgba(9,23,34,.72);border:1px solid rgba(255,255,255,.25);padding:10px 13px;border-radius:5px}
+.help{font-size:11px;color:#e5edf2;text-align:right;max-width:270px;line-height:1.5}
+#crosshair{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);color:rgba(255,255,255,.8);font-size:22px;text-shadow:0 1px 5px #000;pointer-events:none}
+#start-screen{position:absolute;z-index:5;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(120deg,rgba(7,19,30,.84),rgba(7,19,30,.48))}
+.start-card{width:min(560px,calc(100% - 36px));padding:38px;border:1px solid rgba(255,255,255,.22);border-radius:16px;background:rgba(12,29,43,.92);color:white;box-shadow:0 24px 80px rgba(0,0,0,.35)}
+.eyebrow{font-size:10px;letter-spacing:3px;color:#f4c84b;font-weight:bold}.start-card h1{font-size:clamp(28px,5vw,46px);margin:12px 0;letter-spacing:1px}.start-card p{color:#d1dbe2;line-height:1.65;font-size:14px}
+button{border:0;border-radius:7px;background:#e9b936;color:#172432;font-weight:800;letter-spacing:1px;padding:15px 22px;margin-top:14px;cursor:pointer}button:hover{background:#ffd65f}.start-note{font-size:11px;color:#9fb0bc;margin-top:18px;line-height:1.5}
+#loading{position:absolute;z-index:4;bottom:18px;left:50%;transform:translateX(-50%);padding:8px 12px;border-radius:5px;background:rgba(0,0,0,.55);color:white;font-size:12px}
+@media(max-width:700px){#hud{padding:12px;flex-wrap:wrap}.help{display:none}#panel-info{font-size:10px}.start-card{padding:25px}}
