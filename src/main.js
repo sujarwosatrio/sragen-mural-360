@@ -349,12 +349,14 @@ exitLight.position.set(0,2.6,tunnelEnd-1.5); scene.add(exitLight);
 // Camera look and first-person movement.
 let yaw=Math.PI, pitch=0, pointerLocked=false, dragLook=false;
 let dragPointerId=null;
+let lastDragX=0, lastDragY=0;
 let pointerLockWarningShown=false;
 const keys={};
 const direction=new THREE.Vector3();
 const startScreen=document.querySelector('#start-screen');
 const startButton=document.querySelector('#start-button');
 const panelInfo=document.querySelector('#panel-info');
+const isTouchDevice=navigator.maxTouchPoints>0;
 
 function updateLook(dx,dy){
   yaw-=dx*0.0022;
@@ -386,7 +388,7 @@ function requestLock(){
 startButton.addEventListener('click',()=>{
   startScreen.style.display='none';
   dragLook=true;
-  requestLock();
+  if(!isTouchDevice) requestLock();
 });
 document.addEventListener('pointerlockchange',()=>{
   pointerLocked=document.pointerLockElement===renderer.domElement;
@@ -400,17 +402,40 @@ document.addEventListener('mousemove',(e)=>{
 renderer.domElement.addEventListener('pointerdown',e=>{
   if(!pointerLocked){
     dragPointerId=e.pointerId;
+    lastDragX=e.clientX;
+    lastDragY=e.clientY;
     renderer.domElement.setPointerCapture(e.pointerId);
   }
 });
 document.addEventListener('pointermove',e=>{
-  if(dragLook&&dragPointerId===e.pointerId) updateLook(e.movementX,e.movementY);
+  if(dragLook&&dragPointerId===e.pointerId){
+    updateLook(e.clientX-lastDragX,e.clientY-lastDragY);
+    lastDragX=e.clientX;
+    lastDragY=e.clientY;
+  }
 });
 document.addEventListener('pointerup',e=>{
   if(dragPointerId===e.pointerId) dragPointerId=null;
 });
+document.addEventListener('pointercancel',e=>{
+  if(dragPointerId===e.pointerId) dragPointerId=null;
+});
 document.addEventListener('keydown',e=>{keys[e.code]=true;});
 document.addEventListener('keyup',e=>{keys[e.code]=false;});
+document.querySelectorAll('[data-move-key]').forEach(button=>{
+  const key=button.dataset.moveKey;
+  button.addEventListener('pointerdown',e=>{
+    e.preventDefault();
+    keys[key]=true;
+    button.setPointerCapture(e.pointerId);
+  });
+  const releaseKey=()=>{keys[key]=false;};
+  button.addEventListener('pointerup',releaseKey);
+  button.addEventListener('pointercancel',releaseKey);
+});
+window.addEventListener('blur',()=>{
+  Object.keys(keys).forEach(key=>{keys[key]=false;});
+});
 document.addEventListener('pointerdown',e=>{
   if(!pointerLocked&&!dragLook&&startScreen.style.display==='none'&&e.target===renderer.domElement) requestLock();
 });

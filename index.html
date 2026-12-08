@@ -19,8 +19,17 @@
         <h1>SRAGEN MURAL 360</h1>
         <p>Lihat mural entrance di sekitar kolam pembatas, pilih jalur diagonal kiri atau kanan, lalu masuk ke satu lorong utama dengan enam mural sekolah.</p>
         <button id="start-button">MULAI JELAJAHI</button>
-        <div class="start-note">Klik untuk mulai. Gunakan W/S atau panah atas/bawah untuk berjalan, A/D atau panah kiri/kanan untuk bergeser, tahan Shift untuk mempercepat, lalu gerakkan atau seret mouse untuk melihat sekeliling.</div>
+        <div class="start-note">Desktop: gunakan W/S atau tombol panah untuk bergerak, tahan Shift untuk mempercepat, lalu gerakkan atau seret mouse untuk melihat. HP: gunakan tombol arah di layar dan geser layar untuk melihat sekeliling.</div>
       </div>
+    </div>
+    <div id="mobile-controls" aria-label="Kontrol gerak">
+      <div class="direction-pad">
+        <button type="button" aria-label="Maju" data-move-key="KeyW">↑</button>
+        <button type="button" aria-label="Geser kiri" data-move-key="KeyA">←</button>
+        <button type="button" aria-label="Mundur" data-move-key="KeyS">↓</button>
+        <button type="button" aria-label="Geser kanan" data-move-key="KeyD">→</button>
+      </div>
+      <button class="speed-button" type="button" aria-label="Percepat" data-move-key="ShiftLeft">LARI</button>
     </div>
     <div id="loading">Memuat lingkungan 3D…</div>
   </div>
