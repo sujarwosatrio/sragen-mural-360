@@ -277,12 +277,12 @@ function imageTexture(url, panelAspect){
 }
 
 const muralData = [
-  {id:'01',school:'SMK NEGERI 1 SRAGEN',area:'entrance',side:-1,distance:entranceMuralDistance,w:5.67,h:2.00,file:'/mural-01-smk1-sragen.jpeg'},
-  {id:'02',school:'SMP NEGERI 1 SRAGEN',area:'entrance',side:1,distance:entranceMuralDistance,w:5.67,h:2.00,file:'/mural-02-smp1-sragen.jpeg'},
-  {id:'03',school:'SMA NEGERI 1 SRAGEN',area:'inside',side:-1,z:interiorFirstZ,w:5.65,h:1.57,file:'/mural-03-sma1-sragen.png'},
-  {id:'04',school:'SMP NEGERI 5 SRAGEN',area:'inside',side:1,z:interiorFirstZ,w:5.65,h:1.57,file:'/mural-04-smp5-sragen.jpg'},
-  {id:'05',school:'SMP NEGERI 2 SRAGEN',area:'inside',side:-1,z:interiorSecondZ,w:3.57,h:1.58,file:'/mural-05-smp2-sragen.png'},
-  {id:'06',school:'SMA NEGERI 3 SRAGEN',area:'inside',side:1,z:interiorSecondZ,w:3.57,h:1.58,file:'/mural-06-sma3-sragen.png'}
+  {id:'01',school:'SMK NEGERI 1 SRAGEN',area:'entrance',side:-1,distance:entranceMuralDistance,w:5.67,h:2.00,file:import.meta.env.BASE_URL+'mural-01-smk1-sragen.jpeg'},
+  {id:'02',school:'SMP NEGERI 1 SRAGEN',area:'entrance',side:1,distance:entranceMuralDistance,w:5.67,h:2.00,file:import.meta.env.BASE_URL+'mural-02-smp1-sragen.jpeg'},
+  {id:'03',school:'SMA NEGERI 1 SRAGEN',area:'inside',side:-1,z:interiorFirstZ,w:5.65,h:1.57,file:import.meta.env.BASE_URL+'mural-03-sma1-sragen.png'},
+  {id:'04',school:'SMP NEGERI 5 SRAGEN',area:'inside',side:1,z:interiorFirstZ,w:5.65,h:1.57,file:import.meta.env.BASE_URL+'mural-04-smp5-sragen.jpg'},
+  {id:'05',school:'SMP NEGERI 2 SRAGEN',area:'inside',side:-1,z:interiorSecondZ,w:3.57,h:1.58,file:import.meta.env.BASE_URL+'mural-05-smp2-sragen.png'},
+  {id:'06',school:'SMA NEGERI 3 SRAGEN',area:'inside',side:1,z:interiorSecondZ,w:3.57,h:1.58,file:import.meta.env.BASE_URL+'mural-06-sma3-sragen.png'}
 ];
 
 const frameMaterial=new THREE.MeshStandardMaterial({color:0x4b4c48,roughness:0.95});
