@@ -461,7 +461,7 @@ function animate(){
   direction.set(0,0,0);
   const forward=(keys['KeyW']||keys['ArrowUp']?1:0)-(keys['KeyS']||keys['ArrowDown']?1:0);
   const strafe=(keys['KeyD']||keys['ArrowRight']?1:0)-(keys['KeyA']||keys['ArrowLeft']?1:0);
-  const speed=3.0;
+  const speed=(keys['ShiftLeft']||keys['ShiftRight']?6.0:3.0);
   const forwardVec=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));
   const rightVec=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
   direction.addScaledVector(forwardVec,forward).addScaledVector(rightVec,strafe);
